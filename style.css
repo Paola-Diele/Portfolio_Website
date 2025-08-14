@@ -1,0 +1,465 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #111;
+    color: white;
+    height: 100%;
+    margin: 0;
+    display: flex;
+    padding: 0;                 /* FIX: ensure no default padding */
+    flex-direction: column;     /* Footer can stay at bottom */
+}
+
+body {
+    background-color: #111;
+    overflow-x: hidden;
+}
+
+/* Container for sidebar + main content */
+.page-content {
+    flex: 1;
+    display: flex; /* Sidebar + main side-by-side */
+}
+
+/* Sidebar */
+.sidebar-wrapper {
+    border-right: 1px solid #222; /* vertical line */
+    min-height: 100vh;            /* at least full screen height (desktop) */
+}
+
+.sidebar {
+    width: 200px;
+    background-color: #111;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    border-right: 1px solid #222;
+}
+
+.logo {
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #222;
+}
+.logo-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #d45ace;
+}
+.role {
+    font-size: 0.9rem;
+    color: gray;
+}
+
+.sidebar ul {
+    list-style: none;
+    margin-top: 25px;
+}
+.sidebar ul li {
+    padding: 10px 0;
+    cursor: pointer;
+    color: white;
+    border-bottom: 1px solid #222;
+    transition: color 0.3s ease;
+}
+
+.sidebar ul li a {
+    color: inherit;           /* look like original list items */
+    text-decoration: none;
+    display: block;
+    padding: 10px 0;
+}
+
+.sidebar ul li a:hover {
+    color: #d45ace;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.social-icons i {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.social-icons i:hover {
+    color: #d45ace;
+}
+
+/* Main content */
+main {
+    flex: 1;          /* fill remaining horizontal space */
+    position: relative;
+    padding: 40px;
+    /* margin-top: 5px; */   /* FIX: remove top margin that caused extra gap */
+}
+
+/* Intro section */
+.intro-section {
+    display: flex;
+    align-items: center;
+    gap: 40px; /* space between text and image */
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.intro {
+    flex: 1; /* take available space */
+}
+
+/* Image styling */
+.intro-image {
+    flex: 1; /* take equal space */
+    display: flex;
+    justify-content: center;
+}
+
+.intro-image img {
+    max-width: 500px;
+    height: auto;
+    border-radius: 50px; 
+    box-shadow: 0 0 20px rgba(0,0,0,0.5); 
+}
+
+.intro h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+}
+.highlight {
+    color: #d45ace;
+}
+.subtitle {
+    margin-top: 10px;
+    color: gray;
+}
+.contact-btn {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #d45ace;
+    color: #d45ace;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.contact-btn:hover {
+    background: #d45ace;
+    color: #111;
+}
+
+.about {
+    width: 100%;
+    padding: 20px;
+    margin-top: 70px;
+    border-top: 1px solid #222;
+}
+
+.about h1 {
+    color: #d45ace;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 35px;
+}
+
+.about p {
+    font-size: 18px;
+}
+
+.contact {
+    width: 100%;
+    padding: 40px;
+    margin-top: 50px;
+    border: 2px solid #222;
+    text-align: center;
+}
+
+.skills {
+    padding: 40px;
+    text-align: center;
+    margin-top: 30px;
+    border-top: 1px solid #222;
+}
+
+.skills h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #d45ace;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.skill-card {
+    background: #111;
+    padding: 20px;
+    border: 1px solid #222;
+    border-radius: 10px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card img {
+    width: 50px;
+    height: 50px;
+}
+
+.skill-card p {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: white;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: #d45ace;
+}
+
+#projects {
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid #222;
+    margin-bottom: 30px;
+}
+
+#projects h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #d45ace;
+}
+
+.projects-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.project-card {
+    background-color: #111;
+    border-radius: 8px;
+    padding: 15px;
+    width: 300px;
+    box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #222;
+}
+
+.project-card h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #f1eef1;
+}
+
+.project-card p {
+    flex-grow: 1;
+}
+
+.project-card span {
+    font-size: 0.9em;
+    color: #d45ace;
+}
+
+.project-card a {
+    margin-top: 10px;
+    text-decoration: none;
+    color: white;
+    background-color: #161616;
+    padding: 8px;
+    border-radius: 4px;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.project-card a:hover {
+    background-color: #d45ace;
+}
+
+/* Contact Section */
+#contact {
+    padding: 50px;
+    background-color: #111;
+    text-align: center;
+    border-top: 1px solid #222;
+    margin-top: 0;
+}
+
+#contact h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #d45ace;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    background: #111;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #222;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    background-color: #111;
+    color: white;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #d45ace;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.2);
+}
+
+button {
+    padding: 12px 20px;
+    background-color: rgb(189, 188, 188);
+    color: black;
+    border: none;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #d45ace;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    background-color: #1b1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 10px 10px;
+    width: 100%;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.footer-links {
+    margin-top: 10px;
+}
+
+.footer-links a {
+    color: gray;
+    margin: 0 10px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #d45ace;
+}
+
+/* Hamburger Button - hidden on desktop */
+.menu-toggle {
+    display: none;
+    position: fixed;
+    top: 5px;
+    left: 15px;
+    background: #d45ace;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    z-index: 1001;
+}
+.menu-toggle i {
+    font-size: 1.5rem;
+    color: #111;
+}
+
+/* Responsive Sidebar */
+@media (max-width: 768px) {
+
+    /* FIX: don't let the wrapper reserve a full viewport height on mobile */
+    .sidebar-wrapper {
+        border-right: none;
+        min-height: 0;
+        height: 0;              /* collapse the wrapper so it doesn't push content down */
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: -220px;
+        width: 200px;
+        height: 100%;
+        background-color: #111;
+        transition: left 0.3s ease;
+        z-index: 1000;
+    }
+    .sidebar.active {
+        left: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .page-content {
+        flex-direction: column; /* main stacks under (collapsed) wrapper */
+    }
+
+    main {
+        padding: 20px;
+        padding-top: 30px;      /* smaller top padding on mobile */
+        margin-top: 0;          /* FIX: ensure no top margin on mobile */
+    }
+
+    .intro-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .intro-image img {
+        max-width: 80%;
+    }
+}
+
+/* Optional: iOS safe-area nudge for the hamburger (doesn't affect layout height) */
+@supports (padding: max(0px)) {
+    .menu-toggle {
+        top: max(5px, env(safe-area-inset-top));
+    }
+}
